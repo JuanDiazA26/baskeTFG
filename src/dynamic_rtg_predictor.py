@@ -235,7 +235,7 @@ class DynamicRatingPredictor:
 def main():
 
     predictor = DynamicRatingPredictor(recalculate=False)
-    predictor.predict_games(date="2026-12-15", min_line=-25.5, max_line=25.5)
+    predictor.predict_games(date="2026-12-16", min_line=-25.5, max_line=25.5)
 
 
 if __name__ == "__main__":
