@@ -136,11 +136,11 @@ class DynamicRatingPredictor:
         mu = net_rtg_diff * poss / 100 + home_adv
         sigma = self.std_margin
 
-        cover_prob_home = 1 - self.norm_cdf((s - mu) / sigma)
-        cover_prob_away = 1 - cover_prob_home
+        cover_prob_home = round(1 - self.norm_cdf((s - mu) / sigma), 2)
+        cover_prob_away = round(1 - cover_prob_home, 2)
 
-        win_prob_home = 1 - self.norm_cdf((-mu) / sigma)
-        win_prob_away = 1 - win_prob_home
+        win_prob_home = round(1 - self.norm_cdf((-mu) / sigma), 2)
+        win_prob_away = round(1 - win_prob_home, 2)
 
         # print(
         #     f"La prob de cubrir spread de {line} de {home_team} (local) es {cover_prob_home:.2f}"
@@ -149,7 +149,7 @@ class DynamicRatingPredictor:
         #     f"La prob de cubrir spread de {-line} de {away_team} (visitante) es {cover_prob_away:.2f}"
         # )
 
-        return cover_prob_home, cover_prob_away, home_rtg, away_rtg, poss, win_prob_home, win_prob_away
+        return cover_prob_home, cover_prob_away, round(home_rtg, 2), round(away_rtg, 2), round(poss, 2), win_prob_home, win_prob_away
 
     def _choose_line(
         self,
