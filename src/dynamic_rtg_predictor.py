@@ -121,7 +121,7 @@ class DynamicRatingPredictor:
         home_team: str,
         away_team: str,
         line: float,
-    ) -> tuple[float, float]:
+    ) -> tuple[float, float, float, float, float, float, float]:
 
         home_rtg, home_poss = self._get_team_info(team_id=home_team)
         away_rtg, away_poss = self._get_team_info(team_id=away_team)
@@ -139,6 +139,9 @@ class DynamicRatingPredictor:
         cover_prob_home = 1 - self.norm_cdf((s - mu) / sigma)
         cover_prob_away = 1 - cover_prob_home
 
+        win_prob_home = 1 - self.norm_cdf((-mu) / sigma)
+        win_prob_away = 1 - win_prob_home
+
         # print(
         #     f"La prob de cubrir spread de {line} de {home_team} (local) es {cover_prob_home:.2f}"
         # )
@@ -146,7 +149,7 @@ class DynamicRatingPredictor:
         #     f"La prob de cubrir spread de {-line} de {away_team} (visitante) es {cover_prob_away:.2f}"
         # )
 
-        return cover_prob_home, cover_prob_away
+        return cover_prob_home, cover_prob_away, home_rtg, away_rtg, poss, win_prob_home, win_prob_away
 
     def _choose_line(
         self,
@@ -167,7 +170,7 @@ class DynamicRatingPredictor:
 
             line = float(line)
 
-            cover_prob_home, cover_prob_away = self._predict(home_team, away_team, line)
+            cover_prob_home, cover_prob_away, home_rtg, away_rtg, poss, win_prob_home, win_prob_away = self._predict(home_team, away_team, line)
 
             current_diff = abs(cover_prob_home - cover_prob_away)
             if current_diff < min_diff:
@@ -182,7 +185,7 @@ class DynamicRatingPredictor:
         #     f"La línea elegida entre {home_team} (local) y {away_team} (visitante) es {favourite}: {best_line}"
         # )
 
-        return favourite, best_line
+        return favourite, best_line, home_rtg, away_rtg, poss, win_prob_home, win_prob_away
 
     def predict_games(self, date: str, min_line: float = -10.5, max_line: float = 10.5) -> None:
 
@@ -215,19 +218,34 @@ class DynamicRatingPredictor:
         away_teams = [self._get_team_name(away_id) for away_id in away_ids]
 
         favourites: list[str] = []
+        win_probs_home: list[float] = []
+        win_probs_away: list[float] = []
         lines: list[float] = []
+        home_rtgs: list[float] = []
+        away_rtgs: list[float] = []
+        possessions: list[float] = []
 
         for home_id, away_id in zip(home_ids, away_ids):
-            favourite, line = self._choose_line(home_id, away_id, min_line, max_line)
+            favourite, line, home_rtg, away_rtg, poss, win_prob_home, win_prob_away = self._choose_line(home_id, away_id, min_line, max_line)
 
             favourites.append(self._get_team_name(favourite))
+            win_probs_home.append(win_prob_home)
+            win_probs_away.append(win_prob_away)
             lines.append(line)
+            home_rtgs.append(home_rtg)
+            away_rtgs.append(away_rtg)
+            possessions.append(poss)
 
         df_games = pd.DataFrame({
             "home_team": home_teams,
             "away_team": away_teams,
             "favourite": favourites,
-            "lines": lines
+            "home_win_prob": win_probs_home,
+            "away_win_prob": win_probs_away,
+            "lines": lines,
+            "home_rtg": home_rtgs,
+            "away_rtg": away_rtgs,
+            "possessions": possessions
         })
 
         df_games.to_csv(f"data/games/{date.replace("-", "_")}.csv", index=False)
@@ -235,7 +253,7 @@ class DynamicRatingPredictor:
 def main():
 
     predictor = DynamicRatingPredictor(recalculate=False)
-    predictor.predict_games(date="2026-12-23", min_line=-25.5, max_line=25.5)
+    predictor.predict_games(date="2026-12-25", min_line=-25.5, max_line=25.5)
 
 
 if __name__ == "__main__":
