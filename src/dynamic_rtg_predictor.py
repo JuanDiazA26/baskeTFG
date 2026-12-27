@@ -12,8 +12,6 @@ import pandas as pd
 # Pasar fecha como argumento
 # Añadir influencia de posesiones en temporada -> más posesiones, más cansancio acumulado
 
-# Meter win prob también en el csv diario
-
 
 class DynamicRatingPredictor:
 
@@ -253,7 +251,7 @@ class DynamicRatingPredictor:
 def main():
 
     predictor = DynamicRatingPredictor(recalculate=False)
-    predictor.predict_games(date="2026-12-26", min_line=-25.5, max_line=25.5)
+    predictor.predict_games(date="2026-12-27", min_line=-25.5, max_line=25.5)
 
 
 if __name__ == "__main__":
