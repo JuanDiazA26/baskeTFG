@@ -1,0 +1,5 @@
+home_team,away_team,favourite,home_win_prob,away_win_prob,lines,real_lines(espn),home_rtg,away_rtg,possessions
+Toronto Raptors,New Orleans Pelicans,Toronto Raptors,0.64,0.36,-5.5,-3.5,-1.34,-6.27,98.57
+Boston Celtics,Cleveland Cavaliers,Boston Celtics,0.77,0.23,-12.5,-10.5,10.66,-0.83,98.33
+Phoenix Suns,Golden State Warriors,Phoenix Suns,0.5,0.5,-1.5,-9.5,-1.63,-0.73,98.11
+Denver Nuggets,Minnesota Timberwolves,Minnesota Timberwolves,0.42,0.58,-3.5,+5.5,1.82,6.12,99.86
