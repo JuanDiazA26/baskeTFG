@@ -1,0 +1,10 @@
+home_team,away_team,favourite,home_win_prob,away_win_prob,lines,real_lines(espn),home_rtg,away_rtg,possessions
+Atlanta Hawks,Chicago Bulls,Atlanta Hawks,0.63,0.37,-5.5,-5.5,1.24,-3.23,100.7
+Charlotte Hornets,Orlando Magic,Orlando Magic,0.4,0.6,-3.5,+1.5,-3.33,1.96,95.19
+Indiana Pacers,LA Clippers,Indiana Pacers,0.71,0.29,-9.5,-6.5,0.66,-7.85,99.61
+Dallas Mavericks,Miami Heat,Dallas Mavericks,0.59,0.41,-3.5,+1.5,2.56,-0.11,99.89
+Memphis Grizzlies,San Antonio Spurs,San Antonio Spurs,0.42,0.58,-3.5,-4.5,6.44,10.66,98.21
+Oklahoma City Thunder,Milwaukee Bucks,Oklahoma City Thunder,0.82,0.18,-15.5,-12.5,3.09,-11.32,98.81
+Portland Trail Blazers,Brooklyn Nets,Portland Trail Blazers,0.66,0.34,-7.5,-6.5,1.8,-4.28,98.55
+Sacramento Kings,Philadelphia 76ers,Philadelphia 76ers,0.31,0.69,-8.5,-8.5,-11.33,-1.85,99.09
+Los Angeles Lakers,Houston Rockets,Houston Rockets,0.42,0.58,-3.5,-3.5,4.33,8.79,98.21
