@@ -1,0 +1,7 @@
+home_team,away_team,favourite,home_win_prob,away_win_prob,lines,real_lines(espn),home_rtg,away_rtg,possessions
+Detroit Pistons,New Orleans Pelicans,Detroit Pistons,0.73,0.27,-10.5,-10.5,2.98,-6.48,98.52
+Toronto Raptors,Washington Wizards,Toronto Raptors,0.65,0.35,-6.5,-8.5,-0.88,-6.29,97.94
+Chicago Bulls,Boston Celtics,Boston Celtics,0.22,0.78,-12.5,-12.5,-3.13,10.8,99.22
+Phoenix Suns,Philadelphia 76ers,Phoenix Suns,0.5,0.5,-1.5,-4.5,-1.52,-0.58,97.92
+Utah Jazz,New York Knicks,New York Knicks,0.34,0.66,-6.5,-5.5,-5.57,2.24,98.02
+Golden State Warriors,Houston Rockets,Houston Rockets,0.32,0.68,-7.5,-4.5,-0.77,7.98,98.1
